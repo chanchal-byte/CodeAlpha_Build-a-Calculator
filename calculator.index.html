@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#141e30,#243b55);
+font-family:Arial, Helvetica, sans-serif;
+}
+
+.calculator{
+background:#1e1e2f;
+padding:25px;
+border-radius:20px;
+box-shadow:0 10px 40px rgba(0,0,0,0.5);
+width:320px;
+}
+
+.display{
+width:100%;
+height:60px;
+border:none;
+outline:none;
+background:#000;
+color:#00ffcc;
+font-size:28px;
+border-radius:10px;
+text-align:right;
+padding:10px;
+margin-bottom:20px;
+}
+
+.buttons{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+}
+
+button{
+height:55px;
+border:none;
+border-radius:12px;
+font-size:20px;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.number{
+background:#2d2d44;
+color:white;
+}
+
+.operator{
+background:#ff9500;
+color:white;
+}
+
+.equal{
+background:#00c853;
+color:white;
+}
+
+.clear{
+background:#ff3b30;
+color:white;
+}
+
+.delete{
+background:#ffcc00;
+color:black;
+}
+
+.percent{
+background:#00bcd4;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+<input type="text" id="display" class="display" readonly>
+
+<div class="buttons">
+
+<button class="clear" onclick="clearDisplay()">C</button>
+<button class="delete" onclick="deleteLast()">⌫</button>
+<button class="percent" onclick="percentage()">%</button>
+<button class="operator" onclick="appendValue('/')">/</button>
+
+<button class="number" onclick="appendValue('7')">7</button>
+<button class="number" onclick="appendValue('8')">8</button>
+<button class="number" onclick="appendValue('9')">9</button>
+<button class="operator" onclick="appendValue('*')">*</button>
+
+<button class="number" onclick="appendValue('4')">4</button>
+<button class="number" onclick="appendValue('5')">5</button>
+<button class="number" onclick="appendValue('6')">6</button>
+<button class="operator" onclick="appendValue('-')">-</button>
+
+<button class="number" onclick="appendValue('1')">1</button>
+<button class="number" onclick="appendValue('2')">2</button>
+<button class="number" onclick="appendValue('3')">3</button>
+<button class="operator" onclick="appendValue('+')">+</button>
+
+<button class="number" onclick="appendValue('0')">0</button>
+<button class="number" onclick="appendValue('.')">.</button>
+<button class="delete" onclick="deleteLast()">DEL</button>
+<button class="equal" onclick="calculate()">=</button>
+
+</div>
+
+</div>
+
+<script>
+
+let display=document.getElementById("display")
+
+function appendValue(value){
+display.value+=value
+}
+
+function clearDisplay(){
+display.value=""
+}
+
+function deleteLast(){
+display.value=display.value.slice(0,-1)
+}
+
+function calculate(){
+try{
+display.value=eval(display.value)
+}
+catch{
+display.value="Error"
+}
+}
+
+function percentage(){
+display.value=display.value/100
+}
+
+document.addEventListener("keydown",function(event){
+
+let key=event.key
+
+if(!isNaN(key) || key==="+" || key==="-" || key==="*" || key==="/" || key==="."){
+display.value+=key
+}
+
+if(key==="Enter"){
+calculate()
+}
+
+if(key==="Backspace"){
+deleteLast()
+}
+
+if(key==="Escape"){
+clearDisplay()
+}
+
+})
+
+</script>
+
+</body>
+</html>
+
